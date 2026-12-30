@@ -23,6 +23,11 @@ spec:
                 configMapKeyRef:
                   name: app-config
                   key: AUTH_DB_URL
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secrets
+                  key: jwt-secret-key
           envFrom:
             - configMapRef:
                 name: app-config

@@ -262,6 +262,7 @@ mvn spring-boot:run
 
 # 3. Start Authentication Service (in new terminal)
 cd ms-authentication
+export JWT_SECRET_KEY="$(openssl rand -base64 48)"
 mvn spring-boot:run
 
 # 4. Start Publications Service (in new terminal)
@@ -318,6 +319,10 @@ kubectl apply -f kubernetes/namespace.yml
 ```bash
 # Deploy ConfigMap
 kubectl apply -f kubernetes/configmap.yml
+
+# Create the signing key for ms-authentication (at least 32 random bytes, Base64)
+kubectl create secret generic auth-secrets -n microservicios \
+  --from-literal=jwt-secret-key="$(openssl rand -base64 48 | tr -d '\n')"
 
 # Deploy CockroachDB Cluster
 kubectl apply -f kubernetes/cockroach-service.yml

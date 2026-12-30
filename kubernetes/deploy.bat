@@ -17,6 +17,12 @@ kubectl apply -f namespace.yml
 
 echo [3] Aplicando ConfigMap...
 kubectl apply -f configmap.yml
+kubectl get secret auth-secrets -n microservicios >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Falta el Secret auth-secrets. Consulta "Deploy Infrastructure Components" en el README.
+    pause
+    exit /b 1
+)
 
 echo [4] Desplegando RabbitMQ...
 kubectl apply -f rabbitmq.yml
